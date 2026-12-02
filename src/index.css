@@ -1,0 +1,180 @@
+:root {
+  --bg: #05010f;
+  --pink: #ff2bd6;
+  --cyan: #00f0ff;
+  --violet: #8a2bff;
+  --lime: #b6ff3b;
+  --text: #e8e6ff;
+  --muted: #8f8ab8;
+  --mx: 50vw;
+  --my: 30vh;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'JetBrains Mono', 'Consolas', monospace;
+  color: var(--text);
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(138, 43, 255, 0.45), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 100% 100%, rgba(255, 43, 214, 0.18), transparent 70%),
+    var(--bg);
+  overflow-x: hidden;
+}
+
+/* cursor spotlight */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(500px circle at var(--mx) var(--my), rgba(0, 240, 255, 0.09), transparent 60%);
+}
+
+/* scanlines + vignette */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  background:
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.18) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.7));
+  animation: flicker 6s infinite steps(1);
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  47% { opacity: 0.85; }
+  48% { opacity: 1; }
+  82% { opacity: 0.9; }
+}
+
+/* synthwave floor */
+.grid-floor {
+  position: fixed;
+  left: -50%;
+  right: -50%;
+  bottom: -10vh;
+  height: 60vh;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--pink) 1px, transparent 1px),
+    linear-gradient(90deg, var(--pink) 1px, transparent 1px);
+  background-size: 60px 60px;
+  transform: perspective(300px) rotateX(70deg);
+  transform-origin: center top;
+  opacity: 0.35;
+  mask-image: linear-gradient(to bottom, transparent, #000 40%);
+  animation: floor 2s linear infinite;
+}
+
+@keyframes floor {
+  to { background-position: 0 60px; }
+}
+
+.sun {
+  position: fixed;
+  left: 50%;
+  bottom: 38vh;
+  width: 340px;
+  height: 340px;
+  translate: -50% 50%;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 50%;
+  background: linear-gradient(var(--lime), var(--pink) 55%, var(--violet));
+  mask-image: repeating-linear-gradient(to bottom, #000 0 18px, transparent 18px 24px);
+  filter: drop-shadow(0 0 60px var(--pink));
+  opacity: 0.35;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+  width: min(920px, 92vw);
+  margin: 0 auto;
+  padding: 60px 0 120px;
+}
+
+::selection {
+  background: var(--pink);
+  color: #000;
+}
+
+/* ---------- starfield ---------- */
+.starfield {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.sun {
+  transition: opacity 1s, scale 1s;
+}
+
+/* ---------- warp mode (hold mouse) ---------- */
+body.warp .grid-floor {
+  animation-duration: 0.25s;
+  opacity: 0.7;
+}
+
+body.warp .content {
+  transform: scale(0.97);
+  filter: drop-shadow(0 0 30px rgba(0, 240, 255, 0.4));
+}
+
+.content {
+  display: block;
+  transition: transform 0.4s, filter 0.4s;
+}
+
+/* ---------- cursor ring ---------- */
+.cursor-ring {
+  position: fixed;
+  left: var(--mx);
+  top: var(--my);
+  z-index: 150;
+  width: 34px;
+  height: 34px;
+  translate: -50% -50%;
+  border: 2px solid var(--cyan);
+  border-radius: 50%;
+  box-shadow: 0 0 12px var(--cyan), inset 0 0 12px var(--cyan);
+  pointer-events: none;
+  mix-blend-mode: screen;
+  transition: width 0.2s, height 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+body:has(.todo:hover, .diary:hover) .cursor-ring {
+  width: 60px;
+  height: 60px;
+  border-color: var(--pink);
+  box-shadow: 0 0 20px var(--pink), inset 0 0 20px var(--pink);
+}
+
+body.warp .cursor-ring {
+  width: 12px;
+  height: 12px;
+  border-color: var(--lime);
+}
+
+@media (hover: none) {
+  .cursor-ring { display: none; }
+}

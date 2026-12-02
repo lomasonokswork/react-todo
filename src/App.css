@@ -1,0 +1,651 @@
+/* ---------- hero ---------- */
+.hero {
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.hero-tag {
+  display: inline-block;
+  padding: 4px 14px;
+  font-size: 0.75rem;
+  letter-spacing: 0.35em;
+  color: var(--cyan);
+  border: 1px solid rgba(0, 240, 255, 0.4);
+  border-radius: 999px;
+  background: rgba(0, 240, 255, 0.06);
+  box-shadow: 0 0 18px rgba(0, 240, 255, 0.25);
+}
+
+.hero-tag::before {
+  content: '●';
+  margin-right: 8px;
+  color: var(--lime);
+  animation: blink 1.2s infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* ---------- panels ---------- */
+@property --angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.panel {
+  position: relative;
+  margin-bottom: 48px;
+  padding: 36px 40px 40px;
+  border-radius: 24px;
+  background: rgba(14, 6, 36, 0.9);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.06) inset,
+    0 30px 80px -20px rgba(138, 43, 255, 0.55);
+  animation: rise 0.8s cubic-bezier(0.2, 0.9, 0.2, 1) both;
+}
+
+.panel + .panel {
+  animation-delay: 0.15s;
+}
+
+/* spinning neon border */
+.panel::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  z-index: -1;
+  border-radius: inherit;
+  padding: 2px;
+  background: conic-gradient(from var(--angle), var(--pink), var(--cyan), var(--violet), var(--lime), var(--pink));
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: spin 12s linear infinite;
+}
+
+@keyframes spin {
+  to { --angle: 360deg; }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(40px) scale(0.97); }
+}
+
+/* ---------- glitch headings ---------- */
+.glitch {
+  position: relative;
+  margin: 0 0 28px;
+  font-family: 'Orbitron', 'Segoe UI', sans-serif;
+  font-weight: 900;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, var(--cyan), var(--pink), var(--lime), var(--cyan));
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 12px rgba(255, 43, 214, 0.55));
+}
+
+.hero .glitch {
+  margin: 18px 0 0;
+  font-size: clamp(2.6rem, 8vw, 5.2rem);
+  line-height: 1;
+}
+
+h2.glitch {
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.glitch::before {
+  color: var(--cyan);
+  -webkit-text-fill-color: var(--cyan);
+  animation: glitch-a 3s infinite steps(1);
+}
+
+.glitch::after {
+  color: var(--pink);
+  -webkit-text-fill-color: var(--pink);
+  animation: glitch-b 2.4s infinite steps(1);
+}
+
+@keyframes shimmer {
+  to { background-position: 300% 0; }
+}
+
+@keyframes glitch-a {
+  0%, 88%, 100% { clip-path: inset(100% 0 0 0); transform: none; }
+  89% { clip-path: inset(10% 0 70% 0); transform: translate(-6px, -2px); }
+  91% { clip-path: inset(55% 0 20% 0); transform: translate(5px, 1px); }
+  93% { clip-path: inset(30% 0 45% 0); transform: translate(-3px, 2px); }
+  95% { clip-path: inset(80% 0 5% 0); transform: translate(4px, 0); }
+}
+
+@keyframes glitch-b {
+  0%, 84%, 100% { clip-path: inset(100% 0 0 0); transform: none; }
+  85% { clip-path: inset(65% 0 10% 0); transform: translate(6px, 2px); }
+  87% { clip-path: inset(5% 0 80% 0); transform: translate(-5px, -1px); }
+  90% { clip-path: inset(40% 0 35% 0); transform: translate(3px, -2px); }
+}
+
+/* ---------- todos ---------- */
+.todo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  counter-reset: done total;
+}
+
+.todo {
+  --accent: var(--cyan);
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 22px;
+  font-size: 1.15rem;
+  border-radius: 14px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  overflow: hidden;
+  counter-increment: total;
+  transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s, background 0.25s;
+  animation: slide-in 0.6s cubic-bezier(0.2, 0.9, 0.2, 1) both;
+}
+
+.todo-row:nth-child(3n+1) .todo { animation-delay: 0.3s; }
+.todo-row:nth-child(3n+2) .todo { animation-delay: 0.4s; --accent: var(--pink); }
+.todo-row:nth-child(3n+3) .todo { animation-delay: 0.5s; --accent: var(--lime); }
+
+@keyframes slide-in {
+  from { opacity: 0; transform: translateX(-40px); }
+}
+
+/* left accent bar */
+.todo::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--accent);
+  box-shadow: 0 0 14px var(--accent);
+}
+
+/* hover sweep */
+.todo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.12) 50%, transparent 70%);
+  transform: translateX(-100%);
+  transition: transform 0.6s;
+  pointer-events: none;
+}
+
+.todo:hover {
+  transform: translateX(8px);
+  border-color: var(--accent);
+  box-shadow: 0 0 24px -4px var(--accent), inset 0 0 30px -18px var(--accent);
+}
+
+.todo:hover::after {
+  transform: translateX(100%);
+}
+
+.todo input {
+  appearance: none;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  border: 2px solid var(--accent);
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 0 10px -2px var(--accent);
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+.todo input::after {
+  content: '✓';
+  font-weight: 900;
+  font-size: 1.1rem;
+  color: #05010f;
+  transform: scale(0) rotate(-90deg);
+  transition: transform 0.35s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+
+.todo input:checked {
+  background: var(--accent);
+  box-shadow: 0 0 22px var(--accent), 0 0 44px var(--accent);
+}
+
+.todo input:checked::after {
+  transform: scale(1) rotate(0);
+}
+
+.todo input:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.todo:has(input:checked) {
+  counter-increment: total done;
+  color: var(--muted);
+  text-decoration: line-through 2px var(--accent);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+/* live progress readout (pure CSS counters) */
+.todo-list::after {
+  content: '> ' counter(done) ' / ' counter(total) ' COMPLETE';
+  align-self: flex-end;
+  margin-top: 10px;
+  font-size: 0.8rem;
+  letter-spacing: 0.3em;
+  color: var(--lime);
+  text-shadow: 0 0 10px var(--lime);
+}
+
+/* ---------- diaries ---------- */
+.diary-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.diary {
+  --accent: var(--pink);
+  position: relative;
+  padding: 22px 22px 26px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.2, 1), box-shadow 0.35s, border-color 0.35s;
+  animation: rise 0.7s cubic-bezier(0.2, 0.9, 0.2, 1) both;
+}
+
+.diary:nth-child(3n+1) { animation-delay: 0.5s; }
+.diary:nth-child(3n+2) { animation-delay: 0.6s; --accent: var(--cyan); }
+.diary:nth-child(3n+3) { animation-delay: 0.7s; --accent: var(--lime); }
+
+/* holographic sheen */
+.diary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(125deg, transparent 20%, rgba(0, 240, 255, 0.15), rgba(255, 43, 214, 0.15), rgba(182, 255, 59, 0.12), transparent 80%);
+  background-size: 250% 250%;
+  background-position: 100% 100%;
+  opacity: 0;
+  transition: opacity 0.4s, background-position 0.8s;
+  pointer-events: none;
+}
+
+.diary {
+  transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transform-style: preserve-3d;
+}
+
+.diary:hover {
+  transition: transform 0.1s linear, box-shadow 0.35s, border-color 0.35s;
+  transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(30px);
+  border-color: var(--accent);
+  box-shadow: 0 30px 50px -12px var(--accent);
+}
+
+/* light glare that follows the mouse */
+.diary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.22), transparent 50%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+
+.diary:hover::after {
+  opacity: 1;
+}
+
+.diary > * {
+  transform: translateZ(20px);
+}
+
+.diary:hover::before {
+  opacity: 1;
+  background-position: 0 0;
+}
+
+.diary-date {
+  display: inline-block;
+  padding: 3px 10px;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  text-shadow: 0 0 8px var(--accent);
+}
+
+.diary-title {
+  margin: 14px 0 10px;
+  font-family: 'Orbitron', 'Segoe UI', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.diary-body {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+@media (max-width: 600px) {
+  .panel {
+    padding: 26px 20px 28px;
+  }
+}
+
+/* ---------- typewriter ---------- */
+.typewriter {
+  min-height: 1.5em;
+  margin: 20px 0 0;
+  font-size: clamp(0.85rem, 2vw, 1.05rem);
+  color: var(--cyan);
+  text-shadow: 0 0 10px rgba(0, 240, 255, 0.6);
+}
+
+.caret {
+  margin-left: 2px;
+  color: var(--pink);
+  animation: blink 0.9s infinite steps(1);
+}
+
+/* ---------- PARTY MODE (body.party is set from App.jsx) ---------- */
+.victory {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  z-index: 200;
+  translate: -50% -50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+  white-space: nowrap;
+  animation: victory 3.5s cubic-bezier(0.2, 0.9, 0.2, 1) forwards;
+}
+
+.victory .glitch {
+  display: block;
+  margin: 0;
+  font-size: clamp(2.5rem, 10vw, 7rem);
+}
+
+.victory-sub {
+  margin-top: 8px;
+  font-size: clamp(0.8rem, 2vw, 1.2rem);
+  letter-spacing: 0.5em;
+  color: var(--lime);
+  text-shadow: 0 0 12px var(--lime);
+  animation: blink 0.47s infinite steps(1);
+}
+
+@keyframes victory {
+  0% { opacity: 0; scale: 0; rotate: -20deg; }
+  12% { opacity: 1; scale: 1.25; rotate: 4deg; }
+  20% { scale: 1; rotate: 0deg; }
+  70% { scale: 1; top: 50%; }
+  100% { scale: 0.45; top: calc(100% - 70px); }
+}
+
+/* rainbow sun (only the sun: hue-rotating the whole page is very slow) */
+body.party .sun {
+  animation: party 6s linear infinite;
+}
+
+body.party .sun {
+  opacity: 0.9;
+  scale: 1.4;
+}
+
+body.party .grid-floor {
+  opacity: 0.6;
+}
+
+/* everything bounces on the kick drum */
+body.party .panel {
+  transition: scale 0.12s ease-out;
+}
+
+body.party.beat .panel {
+  scale: 1.02;
+}
+
+body.party.beat .hero .glitch {
+  scale: 1.08;
+}
+
+.hero .glitch {
+  transition: scale 0.12s ease-out;
+}
+
+body.party .todo {
+  animation: wiggle 2.26s ease-in-out infinite;
+}
+
+body.party .todo-row:nth-child(3n+2) .todo { animation-delay: 0.15s; }
+body.party .todo-row:nth-child(3n+3) .todo { animation-delay: 0.3s; }
+
+body.party .diary {
+  animation: float 2.26s ease-in-out infinite alternate;
+}
+
+body.party .diary:nth-child(3n+2) { animation-delay: 0.47s; }
+body.party .diary:nth-child(3n+3) { animation-delay: 0.94s; }
+
+@keyframes party {
+  to { filter: hue-rotate(360deg); }
+}
+
+@keyframes wiggle {
+  0%, 100% { rotate: 0deg; }
+  25% { rotate: -1.5deg; }
+  75% { rotate: 1.5deg; }
+}
+
+@keyframes float {
+  to { translate: 0 -14px; }
+}
+
+/* laser beams sweeping from the bottom */
+.lasers {
+  position: fixed;
+  inset: -50% -50% 0;
+  z-index: 1;
+  pointer-events: none;
+  background: repeating-conic-gradient(from 0deg at 50% 100%,
+      rgba(255, 43, 214, 0.18) 0deg 1.5deg,
+      transparent 1.5deg 14deg,
+      rgba(0, 240, 255, 0.18) 14deg 15.5deg,
+      transparent 15.5deg 30deg);
+  transform-origin: 50% 100%;
+  mask-image: linear-gradient(to top, #000, transparent 90%);
+  will-change: rotate;
+  animation: lasers 9s ease-in-out infinite alternate, fade-in 1s both;
+}
+
+@keyframes lasers {
+  from { rotate: -18deg; }
+  to { rotate: 18deg; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+
+/* white flash on every kick */
+.strobe {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.08), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+body.beat .strobe {
+  opacity: 1;
+  transition: none;
+}
+
+/* ---------- create / edit / delete ---------- */
+.add-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.add-form label {
+  flex: 1 1 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.add-form .wide {
+  flex-basis: 100%;
+}
+
+.add-form input,
+.add-form textarea,
+.edit-form input,
+.diary-edit input,
+.diary-edit textarea {
+  font: inherit;
+  font-size: 1rem;
+  letter-spacing: normal;
+  text-transform: none;
+  color: inherit;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.05);
+  resize: vertical;
+  color-scheme: dark;
+}
+
+.add-form input:focus,
+.add-form textarea:focus,
+.edit-form input:focus,
+.diary-edit input:focus,
+.diary-edit textarea:focus {
+  outline: none;
+  border-color: var(--cyan);
+  box-shadow: 0 0 14px -2px var(--cyan);
+}
+
+.add-form button[type='submit'] {
+  font: inherit;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 11px 22px;
+  border-radius: 10px;
+  border: 2px solid var(--lime);
+  background: transparent;
+  color: var(--lime);
+  cursor: pointer;
+  box-shadow: 0 0 12px -4px var(--lime);
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+}
+
+.add-form button[type='submit']:hover {
+  background: var(--lime);
+  color: #05010f;
+  box-shadow: 0 0 24px var(--lime);
+}
+
+.todo-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.todo-row .todo {
+  flex: 1;
+}
+
+.icon-btn,
+.edit-form button {
+  flex: none;
+  font-size: 1.05rem;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.icon-btn:hover,
+.edit-form button:hover {
+  transform: scale(1.1);
+  border-color: var(--pink);
+  box-shadow: 0 0 14px -2px var(--pink);
+}
+
+.edit-form {
+  flex: 1;
+  display: flex;
+  gap: 8px;
+}
+
+.edit-form input {
+  flex: 1;
+}
+
+.diary-actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.diary-edit {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
